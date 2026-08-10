@@ -1,6 +1,6 @@
 # Four02 Open Cookbooks
 
-Four02 Cookbooks are portable, inspectable implementation kits for contracted outcomes. The library is designed to live publicly on GitHub so anyone can fork a recipe, run it in their own environment, connect it through a Four02 seller relay, or implement the same generated API contract.
+Four02 Cookbooks are portable, inspectable implementation kits for contracted outcomes. This is the canonical public library: anyone can fork a recipe, run it in their own environment, connect it through a Four02 seller relay, or implement the same generated API contract.
 
 Cookbooks are free supply infrastructure. Four02 does not charge for reading or forking them. Sellers earn by operating a cookbook reliably; Four02 earns 402 basis points only after the resulting outcome settles successfully.
 
@@ -33,4 +33,4 @@ The contract and conformance fixtures are canonical. The implementation can diff
 | ------------------------------------------------ | -------------------------------------------------------- | --------------------------------------- |
 | [`media-transcribe`](media-transcribe/README.md) | Timestamped transcript from buyer-authorized audio/video | Design reference; package not published |
 
-The canonical public repository is [toolkode/four02-cookbook](https://github.com/toolkode/four02-cookbook). This directory is the exchange-side release mirror used by the preview API. No runnable package, signed release, or conformance status is claimed until those gates actually pass.
+The exchange and live preview API are at [four02.com](https://four02.com). No runnable package, signed release, or conformance status is claimed until those gates actually pass.
