@@ -1,0 +1,19 @@
+{
+  "schema": "four02.cookbook-fixture.v1",
+  "kind": "golden",
+  "input": {
+    "source": {
+      "artifact": "fixture://short-public-domain-audio.wav",
+      "mediaType": "audio/wav",
+      "sourceUrlClaim": null
+    },
+    "rightsAttestation": true,
+    "formats": ["text", "vtt", "srt", "segments_json"]
+  },
+  "expected": {
+    "outcome": "schema_valid_transcript_packet",
+    "speakerDiarization": "unavailable"
+  },
+  "artifactIncluded": false,
+  "note": "Contract fixture only; a rights-cleared media artifact must be added before conformance can run."
+}

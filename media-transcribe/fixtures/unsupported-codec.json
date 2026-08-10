@@ -1,0 +1,19 @@
+{
+  "schema": "four02.cookbook-fixture.v1",
+  "kind": "rejection",
+  "input": {
+    "source": {
+      "artifact": "fixture://unsupported-codec.bin",
+      "mediaType": "application/octet-stream",
+      "sourceUrlClaim": null
+    },
+    "rightsAttestation": true,
+    "formats": ["text"]
+  },
+  "expected": {
+    "outcome": "rejected_before_execution",
+    "reason": "UNSUPPORTED_MEDIA_TYPE",
+    "financialEffect": "none"
+  },
+  "artifactIncluded": false
+}

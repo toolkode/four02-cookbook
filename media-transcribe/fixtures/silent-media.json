@@ -1,0 +1,18 @@
+{
+  "schema": "four02.cookbook-fixture.v1",
+  "kind": "edge_case",
+  "input": {
+    "source": {
+      "artifact": "fixture://silent-media.wav",
+      "mediaType": "audio/wav",
+      "sourceUrlClaim": null
+    },
+    "rightsAttestation": true,
+    "formats": ["text", "segments_json"]
+  },
+  "expected": {
+    "outcome": "evidenced_silent_source",
+    "requiredWarning": "NO_INTELLIGIBLE_SPEECH"
+  },
+  "artifactIncluded": false
+}

@@ -1,0 +1,140 @@
+{
+  "schema": "four02.cookbook.v1",
+  "cookbook": {
+    "id": "media-transcribe",
+    "version": "1.0.0",
+    "title": "Transcribe authorized media",
+    "summary": "Return a timestamped transcript and evidence from one buyer-authorized audio or video source.",
+    "status": "design_reference",
+    "license": "MIT"
+  },
+  "implements": {
+    "serviceId": "media.transcribe",
+    "serviceVersion": "1.0.0",
+    "market": "jobs"
+  },
+  "distribution": {
+    "modes": ["local_package", "seller_relay", "seller_api"],
+    "sourceRepository": "https://github.com/toolkode/four02-cookbook",
+    "package": {
+      "name": "@four02/cookbook-media-transcribe",
+      "version": "1.0.0",
+      "publication": "unpublished"
+    }
+  },
+  "contracts": {
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "rightsAttestation"],
+      "properties": {
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["artifact", "mediaType", "sourceUrlClaim"],
+          "properties": {
+            "artifact": {
+              "type": "string",
+              "description": "Scoped buyer artifact reference"
+            },
+            "mediaType": {
+              "type": "string",
+              "enum": [
+                "audio/mpeg",
+                "audio/mp4",
+                "audio/wav",
+                "video/mp4",
+                "video/webm"
+              ]
+            },
+            "sourceUrlClaim": {
+              "type": ["string", "null"],
+              "description": "Buyer-asserted provenance only; never fetched by v1"
+            }
+          }
+        },
+        "rightsAttestation": { "const": true },
+        "formats": {
+          "type": "array",
+          "items": { "enum": ["text", "vtt", "srt", "segments_json"] }
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transcript",
+        "segments",
+        "detectedLanguage",
+        "durationSeconds",
+        "artifacts",
+        "warnings",
+        "evidence"
+      ],
+      "properties": {
+        "transcript": { "type": "string" },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["startSeconds", "endSeconds", "text"],
+            "properties": {
+              "startSeconds": { "type": "number", "minimum": 0 },
+              "endSeconds": { "type": "number", "minimum": 0 },
+              "text": { "type": "string" }
+            }
+          }
+        },
+        "detectedLanguage": { "type": ["string", "null"] },
+        "durationSeconds": { "type": "number", "minimum": 0 },
+        "artifacts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "vtt", "srt"],
+          "properties": {
+            "text": { "type": "string" },
+            "vtt": { "type": "string" },
+            "srt": { "type": "string" }
+          }
+        },
+        "warnings": { "type": "array", "items": { "type": "string" } },
+        "evidence": {
+          "type": "object",
+          "required": ["inputSha256", "outputSha256", "runtimeDigest"]
+        }
+      }
+    }
+  },
+  "runtime": {
+    "kind": "container",
+    "network": "disabled",
+    "allowedHosts": [],
+    "maximumRuntimeSeconds": 900,
+    "maximumInputBytes": 500000000,
+    "credentials": "seller_scoped_only"
+  },
+  "policy": {
+    "buyerMustHaveInputRights": true,
+    "bypassAuthentication": false,
+    "bypassAccessControls": false,
+    "providerCredentialsReachBuyer": false,
+    "trainingUse": false
+  },
+  "evidence": {
+    "required": [
+      "input_sha256",
+      "normalized_audio_sha256",
+      "output_sha256",
+      "runtime_digest",
+      "adapter_policy_version",
+      "attempt_meter"
+    ],
+    "fixturePaths": [
+      "fixtures/short-public-domain-audio.json",
+      "fixtures/silent-media.json",
+      "fixtures/unsupported-codec.json"
+    ]
+  }
+}
